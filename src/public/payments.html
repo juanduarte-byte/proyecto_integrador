@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagos - JAMConnect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/payments.css">
+</head>
+<body>
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1><i class="bi bi-credit-card"></i> Procesar Pago</h1>
+            <p>Selecciona tu método de pago preferido</p>
+        </div>
+
+        <div class="payment-form">
+            <div class="payment-details">
+                <h3>Detalles del Pago</h3>
+                <div class="form-group">
+                    <label for="amount">Monto</label>
+                    <div class="amount-input">
+                        <span class="currency">$</span>
+                        <input type="number" id="amount" step="0.01" min="1" placeholder="0.00" required>
+                        <span class="currency-code">MXN</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Descripción</label>
+                    <input type="text" id="description" placeholder="Ej: Suscripción Premium" required>
+                </div>
+            </div>
+
+            <div class="payment-methods">
+                <h3>Método de Pago</h3>
+                
+                <div class="payment-option" data-method="paypal">
+                    <div class="payment-option-header">
+                        <input type="radio" name="paymentMethod" value="paypal" id="paypal">
+                        <label for="paypal">
+                            <div class="payment-logo paypal-logo">
+                                <i class="bi bi-paypal"></i>
+                            </div>
+                            <div class="payment-info">
+                                <h4>PayPal</h4>
+                                <p>Paga de forma segura con tu cuenta PayPal</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="payment-option" data-method="mercadopago">
+                    <div class="payment-option-header">
+                        <input type="radio" name="paymentMethod" value="mercadopago" id="mercadopago">
+                        <label for="mercadopago">
+                            <div class="payment-logo mp-logo">
+                                <i class="bi bi-credit-card-fill"></i>
+                            </div>
+                            <div class="payment-info">
+                                <h4>Mercado Pago</h4>
+                                <p>Tarjeta de crédito, débito o efectivo</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="payment-option" data-method="tarjeta">
+                    <div class="payment-option-header">
+                        <input type="radio" name="paymentMethod" value="tarjeta" id="tarjeta">
+                        <label for="tarjeta">
+                            <div class="payment-logo card-logo">
+                                <i class="bi bi-credit-card"></i>
+                            </div>
+                            <div class="payment-info">
+                                <h4>Tarjeta de Crédito/Débito</h4>
+                                <p>Visa, Mastercard, American Express</p>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="payment-option-details" id="tarjeta-details">
+                        <div class="card-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cardNumber">Número de Tarjeta</label>
+                                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cardName">Nombre en la Tarjeta</label>
+                                    <input type="text" id="cardName" placeholder="Juan Pérez">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="cardExpiry">Vencimiento</label>
+                                    <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5">
+                                </div>
+                                <div class="form-group half">
+                                    <label for="cardCvv">CVV</label>
+                                    <input type="text" id="cardCvv" placeholder="123" maxlength="4">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-option" data-method="transferencia">
+                    <div class="payment-option-header">
+                        <input type="radio" name="paymentMethod" value="transferencia" id="transferencia">
+                        <label for="transferencia">
+                            <div class="payment-logo transfer-logo">
+                                <i class="bi bi-bank"></i>
+                            </div>
+                            <div class="payment-info">
+                                <h4>Transferencia Bancaria</h4>
+                                <p>Transfiere desde tu banco</p>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="payment-option-details" id="transferencia-details">
+                        <div class="transfer-info">
+                            <h5>Datos para Transferencia</h5>
+                            <div class="bank-details">
+                                <p><strong>Banco:</strong> BBVA México</p>
+                                <p><strong>Cuenta:</strong> 0123456789</p>
+                                <p><strong>CLABE:</strong> 012345678901234567</p>
+                                <p><strong>Beneficiario:</strong> JAMConnect S.A. de C.V.</p>
+                            </div>
+                            <div class="transfer-note">
+                                <i class="bi bi-info-circle"></i>
+                                <p>Después de realizar la transferencia, el pago será verificado manualmente en 24-48 horas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Comisión:</span>
+                    <span id="fee">$0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+            </div>
+
+            <div class="payment-actions">
+                <button type="button" class="btn-secondary" onclick="goBack()">
+                    <i class="bi bi-arrow-left"></i> Cancelar
+                </button>
+                <button type="button" class="btn-primary" id="processPayment" onclick="processPayment()">
+                    <i class="bi bi-lock-fill"></i> Procesar Pago
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Modal -->
+        <div id="loadingModal" class="modal">
+            <div class="modal-content">
+                <div class="loading-spinner"></div>
+                <h3>Procesando Pago...</h3>
+                <p>Por favor espera mientras procesamos tu pago.</p>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="modal">
+            <div class="modal-content success">
+                <div class="success-icon">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <h3>¡Pago Exitoso!</h3>
+                <p id="successMessage">Tu pago ha sido procesado correctamente.</p>
+                <button class="btn-primary" onclick="closeModal('successModal')">
+                    Continuar
+                </button>
+            </div>
+        </div>
+
+        <!-- Error Modal -->
+        <div id="errorModal" class="modal">
+            <div class="modal-content error">
+                <div class="error-icon">
+                    <i class="bi bi-x-circle-fill"></i>
+                </div>
+                <h3>Error en el Pago</h3>
+                <p id="errorMessage">Hubo un problema al procesar tu pago.</p>
+                <button class="btn-primary" onclick="closeModal('errorModal')">
+                    Intentar de Nuevo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/payments.js"></script>
+</body>
+</html>

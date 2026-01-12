@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario - JAMConnect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/user-auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="index.html" class="back-link">
+                    <i class="bi bi-arrow-left"></i> Volver al inicio
+                </a>
+                <h1><i class="bi bi-music-note-beamed"></i> JAMConnect</h1>
+                <h2>Crear Cuenta de Usuario</h2>
+                <p>Únete a la comunidad de músicos</p>
+            </div>
+
+        <div class="form-section">
+            <div id="errorMessage" class="alert alert-danger" style="display: none;"></div>
+            <div id="successMessage" class="alert alert-success" style="display: none;"></div>
+
+            <form id="registerForm">
+                <div class="mb-3">
+                    <label for="fullName" class="form-label">
+                        <i class="bi bi-person"></i> Nombre Completo
+                    </label>
+                    <input type="text" class="form-control" id="fullName" required 
+                           placeholder="Ej: Juan Pérez">
+                    <small class="form-text text-muted">Mínimo 3 caracteres</small>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">
+                        <i class="bi bi-envelope"></i> Correo Electrónico
+                    </label>
+                    <input type="email" class="form-control" id="email" required 
+                           placeholder="tu@email.com">
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">
+                        <i class="bi bi-lock"></i> Contraseña
+                    </label>
+                    <input type="password" class="form-control" id="password" required 
+                           placeholder="Mínimo 8 caracteres">
+                    <div class="password-requirements mt-2">
+                        <small class="form-text d-block mb-1"><strong>La contraseña debe contener:</strong></small>
+                        <small class="form-text d-block" id="req-length">
+                            <i class="bi bi-circle"></i> Mínimo 8 caracteres
+                        </small>
+                        <small class="form-text d-block" id="req-uppercase">
+                            <i class="bi bi-circle"></i> Al menos una letra mayúscula (A-Z)
+                        </small>
+                        <small class="form-text d-block" id="req-lowercase">
+                            <i class="bi bi-circle"></i> Al menos una letra minúscula (a-z)
+                        </small>
+                        <small class="form-text d-block" id="req-number">
+                            <i class="bi bi-circle"></i> Al menos un número (0-9)
+                        </small>
+                        <small class="form-text d-block" id="req-special">
+                            <i class="bi bi-circle"></i> Al menos un carácter especial (!@#$%^&*...)
+                        </small>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="confirmPassword" class="form-label">
+                        <i class="bi bi-lock-fill"></i> Confirmar Contraseña
+                    </label>
+                    <input type="password" class="form-control" id="confirmPassword" required 
+                           placeholder="Repite tu contraseña">
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="terms" required>
+                    <label class="form-check-label" for="terms">
+                        Acepto los <a href="terms.html" target="_blank">Términos de Servicio</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-person-plus"></i> Crear Cuenta
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>¿Ya tienes cuenta? <a href="user-login.html">Inicia Sesión</a></p>
+                <p class="text-muted mt-3">
+                    <small>¿Eres administrador? <a href="login.html">Acceso Admin</a></small>
+                </p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+    <style>
+        .password-requirements {
+            background: rgba(0, 150, 136, 0.05);
+            border-left: 3px solid rgba(0, 150, 136, 0.3);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        
+        .password-requirements small {
+            color: #b0b0b0;
+            transition: all 0.3s;
+        }
+        
+        .password-requirements small.valid {
+            color: #4caf50;
+        }
+        
+        .password-requirements small.valid i {
+            color: #4caf50;
+        }
+        
+        .password-requirements small i {
+            font-size: 0.7rem;
+            margin-right: 5px;
+        }
+        
+        .password-requirements small.valid i::before {
+            content: "\f26b"; /* bi-check-circle-fill */
+        }
+    </style>
+
+    <script>
+        // Validación en tiempo real de la contraseña
+        const passwordInput = document.getElementById('password');
+        
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            
+            // Validar longitud
+            const reqLength = document.getElementById('req-length');
+            if (password.length >= 8) {
+                reqLength.classList.add('valid');
+            } else {
+                reqLength.classList.remove('valid');
+            }
+            
+            // Validar mayúscula
+            const reqUppercase = document.getElementById('req-uppercase');
+            if (/[A-Z]/.test(password)) {
+                reqUppercase.classList.add('valid');
+            } else {
+                reqUppercase.classList.remove('valid');
+            }
+            
+            // Validar minúscula
+            const reqLowercase = document.getElementById('req-lowercase');
+            if (/[a-z]/.test(password)) {
+                reqLowercase.classList.add('valid');
+            } else {
+                reqLowercase.classList.remove('valid');
+            }
+            
+            // Validar número
+            const reqNumber = document.getElementById('req-number');
+            if (/[0-9]/.test(password)) {
+                reqNumber.classList.add('valid');
+            } else {
+                reqNumber.classList.remove('valid');
+            }
+            
+            // Validar carácter especial
+            const reqSpecial = document.getElementById('req-special');
+            if (/[!@#$%^&*()_+\-=\[\]{}|;:,.<>?]/.test(password)) {
+                reqSpecial.classList.add('valid');
+            } else {
+                reqSpecial.classList.remove('valid');
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Validaciones
+            if (fullName.length < 3) {
+                errorMessage.textContent = 'El nombre debe tener al menos 3 caracteres';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // Validación de contraseña
+            if (password.length < 8) {
+                errorMessage.textContent = 'La contraseña debe tener al menos 8 caracteres';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            if (!/[A-Z]/.test(password)) {
+                errorMessage.textContent = 'La contraseña debe contener al menos una letra mayúscula';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            if (!/[a-z]/.test(password)) {
+                errorMessage.textContent = 'La contraseña debe contener al menos una letra minúscula';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            if (!/[0-9]/.test(password)) {
+                errorMessage.textContent = 'La contraseña debe contener al menos un número';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            if (!/[!@#$%^&*()_+\-=\[\]{}|;:,.<>?]/.test(password)) {
+                errorMessage.textContent = 'La contraseña debe contener al menos un carácter especial (!@#$%^&*...)';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                errorMessage.textContent = 'Las contraseñas no coinciden';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        fullName,
+                        email,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    successMessage.textContent = '¡Cuenta creada exitosamente! Redirigiendo...';
+                    successMessage.style.display = 'block';
+                    
+                    // Guardar token
+                    localStorage.setItem('token', data.token);
+                    
+                    // Redirigir según el rol
+                    setTimeout(() => {
+                        if (data.user.isAdmin) {
+                            window.location.href = 'dashboard.html';
+                        } else {
+                            window.location.href = 'user-dashboard.html';
+                        }
+                    }, 1500);
+                } else {
+                    // Mostrar errores de validación del servidor
+                    if (data.errors && data.errors.length > 0) {
+                        const errorMessages = data.errors.map(err => err.message).join('<br>');
+                        errorMessage.innerHTML = errorMessages;
+                    } else {
+                        errorMessage.textContent = data.message || 'Error al crear la cuenta';
+                    }
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                errorMessage.textContent = 'Error de conexión. Por favor, intenta de nuevo.';
+                errorMessage.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

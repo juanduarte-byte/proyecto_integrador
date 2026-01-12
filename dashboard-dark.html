@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAMConnect - Dashboard Musical</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #0a0a0a !important;
+            color: #ffffff !important;
+            font-family: 'Inter', -apple-system, sans-serif;
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: #1a1a1a !important;
+            border-bottom: 2px solid #009688;
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            color: #009688 !important;
+            font-weight: 800;
+            font-size: 1.75rem;
+        }
+        
+        .nav-pills .nav-link {
+            color: #b3b3b3;
+            background: #1e1e1e;
+            border-radius: 12px;
+            margin: 0 0.25rem;
+            font-weight: 600;
+        }
+        
+        .nav-pills .nav-link.active {
+            background: linear-gradient(135deg, #009688 0%, #00796b 100%);
+            color: #ffffff;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #009688 0%, #00796b 100%);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #ffffff;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid #333;
+            border-left: 4px solid #009688;
+        }
+        
+        .stat-value {
+            font-size: 2.75rem;
+            font-weight: 900;
+            color: #009688;
+        }
+        
+        .stat-label {
+            color: #b3b3b3;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .card {
+            background: #1e1e1e !important;
+            border: 1px solid #333 !important;
+            border-radius: 16px !important;
+            color: #ffffff !important;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%) !important;
+            border-bottom: 1px solid #333 !important;
+            font-weight: 700;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #009688 0%, #00796b 100%);
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        
+        .btn-outline-light {
+            border-color: rgba(255,255,255,0.3);
+            color: white;
+        }
+        
+        .btn-outline-light:hover {
+            background: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand">
+                <i class="bi bi-music-note-beamed me-2"></i>JAMConnect
+            </a>
+            <span class="text-white">Demo User</span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container-fluid px-4 py-4" style="max-width: 1400px;">
+        
+        <!-- Tabs -->
+        <ul class="nav nav-pills mb-4">
+            <li class="nav-item">
+                <button class="nav-link active" onclick="showTab(0)">
+                    <i class="bi bi-house-door me-2"></i>Inicio
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" onclick="showTab(1)">
+                    <i class="bi bi-person me-2"></i>Perfil
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" onclick="showTab(2)">
+                    <i class="bi bi-search me-2"></i>Descubrir
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" onclick="showTab(3)">
+                    <i class="bi bi-chat-dots me-2"></i>Mensajes
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" onclick="showTab(4)">
+                    <i class="bi bi-calendar-event me-2"></i>Eventos
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" onclick="showTab(5)">
+                    <i class="bi bi-star me-2"></i>Referencias
+                </button>
+            </li>
+        </ul>
+
+        <!-- Content - SIEMPRE VISIBLE -->
+        <div id="content">
+            <!-- Hero -->
+            <div class="hero">
+                <h1>JAMConnect</h1>
+                <p class="lead">Conecta con músicos, colabora en proyectos y crea música increíble</p>
+                <button class="btn btn-dark btn-lg me-2">
+                    <i class="bi bi-search me-2"></i>Descubrir Músicos
+                </button>
+                <button class="btn btn-outline-light btn-lg">
+                    <i class="bi bi-calendar-event me-2"></i>Ver Eventos
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <i class="bi bi-people-fill" style="font-size: 2rem; color: #1db954;"></i>
+                        <div class="stat-value mt-3">24</div>
+                        <div class="stat-label">Conexiones</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <i class="bi bi-heart-fill" style="font-size: 2rem; color: #1db954;"></i>
+                        <div class="stat-value mt-3">12</div>
+                        <div class="stat-label">Matches</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <i class="bi bi-music-note-beamed" style="font-size: 2rem; color: #1db954;"></i>
+                        <div class="stat-value mt-3">8</div>
+                        <div class="stat-label">Muestras</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <i class="bi bi-calendar-check" style="font-size: 2rem; color: #1db954;"></i>
+                        <div class="stat-value mt-3">5</div>
+                        <div class="stat-label">Eventos</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-activity me-2"></i>Actividad Reciente
+                </div>
+                <div class="card-body">
+                    <div class="d-flex gap-3 mb-3 pb-3 border-bottom border-secondary">
+                        <div style="width: 48px; height: 48px; background: #1db954; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-music-note" style="color: #0a0a0a;"></i>
+                        </div>
+                        <div>
+                            <div><strong style="color: #1db954;">Ana García</strong> subió un nuevo riff de jazz</div>
+                            <small class="text-secondary">Hace 2 horas</small>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <div style="width: 48px; height: 48px; background: #1db954; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-people" style="color: #0a0a0a;"></i>
+                        </div>
+                        <div>
+                            <div><strong style="color: #1db954;">Pedro Ramírez</strong> se unió a "Los Rockeros"</div>
+                            <small class="text-secondary">Hace 5 horas</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Más contenido -->
+            <div class="row g-4 mt-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header"><i class="bi bi-calendar-event me-2"></i>Próximos Eventos</div>
+                        <div class="card-body">
+                            <h5 style="color: #1db954;">Rock Night</h5>
+                            <p class="text-secondary">Estudio Central • 20:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header"><i class="bi bi-chat-dots me-2"></i>Mensajes</div>
+                        <div class="card-body">
+                            <p><strong style="color: #1db954;">Ana García:</strong> Hola! Me interesa colaborar...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showTab(index) {
+            // Update active tab
+            document.querySelectorAll('.nav-link').forEach((link, i) => {
+                link.classList.toggle('active', i === index);
+            });
+            
+            // Update content based on tab
+            const content = document.getElementById('content');
+            const contents = [
+                getInicioContent(),
+                getPerfilContent(),
+                getBuscarContent(),
+                getMensajesContent(),
+                getEventosContent(),
+                getReferenciasContent()
+            ];
+            content.innerHTML = contents[index];
+        }
+        
+        function getInicioContent() {
+            return `
+                <div class="hero">
+                    <h1>JAMConnect</h1>
+                    <p class="lead">Conecta con músicos, colabora en proyectos y crea música increíble</p>
+                    <button class="btn btn-dark btn-lg me-2">
+                        <i class="bi bi-search me-2"></i>Descubrir Músicos
+                    </button>
+                    <button class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-calendar-event me-2"></i>Ver Eventos
+                    </button>
+                </div>
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="bi bi-people-fill" style="font-size: 2rem; color: #1db954;"></i>
+                            <div class="stat-value mt-3">24</div>
+                            <div class="stat-label">Conexiones</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="bi bi-heart-fill" style="font-size: 2rem; color: #1db954;"></i>
+                            <div class="stat-value mt-3">12</div>
+                            <div class="stat-label">Matches</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="bi bi-music-note-beamed" style="font-size: 2rem; color: #1db954;"></i>
+                            <div class="stat-value mt-3">8</div>
+                            <div class="stat-label">Muestras</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="bi bi-calendar-check" style="font-size: 2rem; color: #1db954;"></i>
+                            <div class="stat-value mt-3">5</div>
+                            <div class="stat-label">Eventos</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-activity me-2"></i>Actividad Reciente</div>
+                    <div class="card-body">
+                        <div class="d-flex gap-3 mb-3 pb-3 border-bottom border-secondary">
+                            <div style="width: 48px; height: 48px; background: #1db954; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-music-note" style="color: #0a0a0a;"></i>
+                            </div>
+                            <div>
+                                <div><strong style="color: #1db954;">Ana García</strong> subió un nuevo riff de jazz</div>
+                                <small class="text-secondary">Hace 2 horas</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div style="width: 48px; height: 48px; background: #1db954; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-people" style="color: #0a0a0a;"></i>
+                            </div>
+                            <div>
+                                <div><strong style="color: #1db954;">Pedro Ramírez</strong> se unió a "Los Rockeros"</div>
+                                <small class="text-secondary">Hace 5 horas</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function getPerfilContent() {
+            return `
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-person me-2"></i>Mi Perfil</div>
+                    <div class="card-body text-center">
+                        <div style="width: 120px; height: 120px; background: linear-gradient(135deg, #1db954 0%, #1ed760 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; font-size: 3rem; color: #0a0a0a;">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <h2 style="color: #1db954;">Demo User</h2>
+                        <p class="text-secondary">Músico apasionado buscando colaboraciones</p>
+                        <button class="btn btn-success mt-3"><i class="bi bi-pencil me-2"></i>Editar Perfil</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function getBuscarContent() {
+            return `
+                <h2 style="color: #1db954;" class="mb-4">Descubre Músicos</h2>
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-search me-2"></i>Búsqueda</div>
+                    <div class="card-body">
+                        <p>Encuentra músicos talentosos en tu zona...</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function getMensajesContent() {
+            return `
+                <h2 style="color: #1db954;" class="mb-4">Mensajes</h2>
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-chat-dots me-2"></i>Conversaciones</div>
+                    <div class="card-body">
+                        <div class="d-flex gap-3 p-3 border-bottom border-secondary">
+                            <div style="width: 48px; height: 48px; background: #1db954; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0a0a0a; font-weight: 700;">A</div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold">Ana García</div>
+                                <div class="text-secondary small">Hola! Me interesa colaborar en tu proyecto...</div>
+                                <div class="text-secondary small">Hace 2 min</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function getEventosContent() {
+            return `
+                <h2 style="color: #1db954;" class="mb-4">Eventos & Jam Sessions</h2>
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-calendar-event me-2"></i>Próximos Eventos</div>
+                    <div class="card-body">
+                        <div class="d-flex gap-3">
+                            <div style="width: 80px; height: 80px; background: rgba(29, 185, 84, 0.1); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #1db954; border: 2px solid rgba(29, 185, 84, 0.2);">
+                                <div style="font-size: 2rem; font-weight: 900;">15</div>
+                                <div style="font-size: 0.75rem; font-weight: 700;">DIC</div>
+                            </div>
+                            <div>
+                                <h5 style="color: #1db954;">Rock Night</h5>
+                                <div class="text-secondary">
+                                    <i class="bi bi-geo-alt"></i> Estudio Central • 
+                                    <i class="bi bi-clock"></i> 20:00
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function getReferenciasContent() {
+            return `
+                <h2 style="color: #1db954;" class="mb-4">Referencias & Valoraciones</h2>
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-star-fill me-2"></i>Mi Valoración</div>
+                    <div class="card-body text-center">
+                        <div style="font-size: 4rem; font-weight: 900; color: #1db954;">4.8</div>
+                        <div class="text-secondary mb-3">Valoración General</div>
+                        <div>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
